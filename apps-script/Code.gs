@@ -18,7 +18,7 @@ var SHEET_NAME = 'signups';          // the workshop
 var TECHLEAD_SHEET_NAME = 'techlead'; // the AI Tech Lead waitlist (source 'techlead2')
 var SEND_CONFIRMATION = true;
 
-// The four sessions, for the calendar file and the "add to calendar" links.
+// The three sessions, for the calendar file and the "add to calendar" links.
 // start is UTC: 6:00 PM GMT-4 is 22:00Z. Keep the dates in the email copy below in sync.
 var MEET_URL = 'https://meet.google.com/qxk-zffm-ojo';
 var SESSION_MINUTES = 120;
@@ -28,10 +28,9 @@ var TZ_NOTE = {
   es: 'Las 6:00 PM son hora de Santo Domingo (GMT-4). Equivale a las 5:00 PM en Nueva York y Bogotá, las 4:00 PM en Ciudad de México y las 11:00 PM en Madrid. Los eventos del calendario se ven en tu zona horaria.'
 };
 var SESSIONS = [
-  { start: '20261208T220000Z', en: 'Get an agent doing real work', es: 'Pon un agente a trabajar de verdad' },
-  { start: '20261210T220000Z', en: 'Context that makes it click', es: 'El contexto que lo cambia todo' },
-  { start: '20261215T220000Z', en: 'Review like you mean it', es: 'Revisar en serio' },
-  { start: '20261217T220000Z', en: 'Make it stick', es: 'Que se quede contigo' }
+  { start: '20261215T220000Z', en: 'Get an agent doing real work', es: 'Pon un agente a trabajar de verdad' },
+  { start: '20261217T220000Z', en: 'Context that makes it click', es: 'El contexto que lo cambia todo' },
+  { start: '20261222T220000Z', en: 'Review like you mean it, then make it stick', es: 'Revisar en serio, y que se quede contigo' }
 ];
 
 var HEADERS = ['timestamp', 'email', 'source', 'lang', 'page', 'referrer', 'utm', 'user_agent', 'confirmed'];
@@ -178,8 +177,8 @@ var RECURRENCE = 'RRULE:FREQ=WEEKLY;BYDAY=TU,TH;COUNT=' + SESSIONS.length;
 function sessionDetails(lang) {
   var list = CONFIRMATION[lang].html.sessions.map(function (s) { return s[0] + ': ' + s[1]; }).join('\n');
   return lang === 'es'
-    ? 'Link de Meet (el mismo para las cuatro sesiones): ' + MEET_URL + '\n6:00 PM hora de Santo Domingo (GMT-4).\n\n' + list + '\n\nTrae un repo en el que ya trabajes.'
-    : 'Meet link (the same for all four sessions): ' + MEET_URL + '\n6:00 PM Santo Domingo time (GMT-4).\n\n' + list + '\n\nBring a repo you already work in.';
+    ? 'Link de Meet (el mismo para las tres sesiones): ' + MEET_URL + '\n6:00 PM hora de Santo Domingo (GMT-4).\n\n' + list + '\n\nTrae un repo en el que ya trabajes.'
+    : 'Meet link (the same for all three sessions): ' + MEET_URL + '\n6:00 PM Santo Domingo time (GMT-4).\n\n' + list + '\n\nBring a repo you already work in.';
 }
 
 function icsEscape(t) {
@@ -194,7 +193,7 @@ function icsFold(line) {
   return out.join('\r\n');
 }
 
-/** One calendar file with ONE recurring event covering the four sessions, carrying the Meet link. */
+/** One calendar file with ONE recurring event covering the three sessions, carrying the Meet link. */
 function buildIcs(lang) {
   var first = SESSIONS[0].start;
   var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//eonoe.github.io//Coding Agents 101//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
@@ -228,23 +227,22 @@ function gcalUrl(lang) {
 var CONFIRMATION = {
   en: {
     from: 'Coding Agents 101',
-    subject: "You're in: Coding Agents 101 starts Tue, Dec 8",
+    subject: "You're in: Coding Agents 101 starts Tue, Dec 15",
     body: [
       "You're signed up for Coding Agents 101.",
       '',
-      'Four live sessions, two hours each, 6:00 PM:',
-      '  Tue, Dec 8: Get an agent doing real work',
-      '  Thu, Dec 10: Context that makes it click',
-      '  Tue, Dec 15: Review like you mean it',
-      '  Thu, Dec 17: Make it stick',
+      'Three live sessions, two hours each, 6:00 PM:',
+      '  Tue, Dec 15: Get an agent doing real work',
+      '  Thu, Dec 17: Context that makes it click',
+      '  Tue, Dec 22: Review like you mean it, then make it stick',
       '',
       TZ_NOTE.en,
       '',
       'Bring a repo you already work in. You build alongside on your own code.',
       'Every session is recorded, so a missed one is not a problem.',
       '',
-      'Meet link, the same for all four sessions: ' + MEET_URL,
-      'A calendar file is attached: one event repeating Tuesday and Thursday, with the Meet link.',
+      'Meet link, the same for all three sessions: ' + MEET_URL,
+      'A calendar file is attached: one event for the three dates, with the Meet link.',
       '',
       "I'll send a short pre-work checklist before the first session.",
       "If you want a head start, this is the 15-minute read I'd do first:",
@@ -254,46 +252,44 @@ var CONFIRMATION = {
     ].join('\n'),
     html: {
       lines: ["You're signed up for Coding Agents 101."],
-      when: 'Four live sessions, two hours each, 6:00 PM (GMT-4):',
+      when: 'Three live sessions, two hours each, 6:00 PM (GMT-4):',
       sessions: [
-        ['Tue, Dec 8', 'Get an agent doing real work'],
-        ['Thu, Dec 10', 'Context that makes it click'],
-        ['Tue, Dec 15', 'Review like you mean it'],
-        ['Thu, Dec 17', 'Make it stick']
+        ['Tue, Dec 15', 'Get an agent doing real work'],
+        ['Thu, Dec 17', 'Context that makes it click'],
+        ['Tue, Dec 22', 'Review like you mean it, then make it stick']
       ],
       after: [
         'Bring a repo you already work in: you build alongside on your own code. Every session is recorded, so a missed one is not a problem.',
-        'The Meet link is the same for all four sessions: <a href="' + MEET_URL + '" style="color:#3531ff;">meet.google.com/qxk-zffm-ojo</a>.',
+        'The Meet link is the same for all three sessions: <a href="' + MEET_URL + '" style="color:#3531ff;">meet.google.com/qxk-zffm-ojo</a>.',
         "I'll send a short pre-work checklist before the first session. If you want a head start, this is the 15-minute read I'd do first:"
       ],
       tz: TZ_NOTE.en,
-      calTitle: 'Add the four sessions to your calendar',
+      calTitle: 'Add the three sessions to your calendar',
       calButton: '+ Add to my calendar',
-      calNote: 'One event repeating every Tuesday and Thursday, with the Meet link. The attached .ics file does the same in one click.',
+      calNote: 'One event on the three dates, with the Meet link. The attached .ics file does the same in one click.',
       cta: ['Read the guide \u2192', 'https://eonoe.github.io/guides/intro-coding-agents/'],
       bye: 'See you Tuesday.',
-      foot: ['four live sessions', 'https://eonoe.github.io/']
+      foot: ['three live sessions', 'https://eonoe.github.io/']
     }
   },
   es: {
     from: 'Coding Agents 101',
-    subject: 'Ya estás dentro: Coding Agents 101 empieza el mar 8 de diciembre',
+    subject: 'Ya estás dentro: Coding Agents 101 empieza el mar 15 de diciembre',
     body: [
       'Ya estás dentro de Coding Agents 101.',
       '',
-      'Cuatro sesiones en vivo, dos horas cada una, a las 6:00 PM (GMT-4):',
-      '  Mar 8 dic: Pon un agente a trabajar de verdad',
-      '  Jue 10 dic: El contexto que lo cambia todo',
-      '  Mar 15 dic: Revisar en serio',
-      '  Jue 17 dic: Que se quede contigo',
+      'Tres sesiones en vivo, dos horas cada una, a las 6:00 PM (GMT-4):',
+      '  Mar 15 dic: Pon un agente a trabajar de verdad',
+      '  Jue 17 dic: El contexto que lo cambia todo',
+      '  Mar 22 dic: Revisar en serio, y que se quede contigo',
       '',
       TZ_NOTE.es,
       '',
       'Trae un repo en el que ya trabajes: construyes sobre tu propio código.',
       'Todas las sesiones se graban, así que si te pierdes una no pasa nada.',
       '',
-      'Link de Meet, el mismo para las cuatro sesiones: ' + MEET_URL,
-      'Te adjunto un archivo de calendario: un solo evento que se repite martes y jueves, con el link de Meet.',
+      'Link de Meet, el mismo para las tres sesiones: ' + MEET_URL,
+      'Te adjunto un archivo de calendario: un solo evento con las tres fechas, con el link de Meet.',
       '',
       'Antes de la primera sesión te mando una lista corta de qué preparar.',
       'Si quieres adelantar, esta es la lectura de 15 minutos con la que empezaría:',
@@ -303,25 +299,24 @@ var CONFIRMATION = {
     ].join('\n'),
     html: {
       lines: ['Ya estás dentro de Coding Agents 101.'],
-      when: 'Cuatro sesiones en vivo, dos horas cada una, a las 6:00 PM (GMT-4):',
+      when: 'Tres sesiones en vivo, dos horas cada una, a las 6:00 PM (GMT-4):',
       sessions: [
-        ['Mar 8 dic', 'Pon un agente a trabajar de verdad'],
-        ['Jue 10 dic', 'El contexto que lo cambia todo'],
-        ['Mar 15 dic', 'Revisar en serio'],
-        ['Jue 17 dic', 'Que se quede contigo']
+        ['Mar 15 dic', 'Pon un agente a trabajar de verdad'],
+        ['Jue 17 dic', 'El contexto que lo cambia todo'],
+        ['Mar 22 dic', 'Revisar en serio, y que se quede contigo']
       ],
       after: [
         'Trae un repo en el que ya trabajes: construyes sobre tu propio código. Todas las sesiones se graban, así que si te pierdes una no pasa nada.',
-        'El link de Meet es el mismo para las cuatro sesiones: <a href="' + MEET_URL + '" style="color:#3531ff;">meet.google.com/qxk-zffm-ojo</a>.',
+        'El link de Meet es el mismo para las tres sesiones: <a href="' + MEET_URL + '" style="color:#3531ff;">meet.google.com/qxk-zffm-ojo</a>.',
         'Antes de la primera sesión te mando una lista corta de qué preparar. Si quieres adelantar, esta es la lectura de 15 minutos con la que empezaría:'
       ],
       tz: TZ_NOTE.es,
-      calTitle: 'Agrega las cuatro sesiones a tu calendario',
+      calTitle: 'Agrega las tres sesiones a tu calendario',
       calButton: '+ Agregar a mi calendario',
-      calNote: 'Un solo evento que se repite cada martes y jueves, con el link de Meet. El archivo .ics adjunto hace lo mismo con un clic.',
+      calNote: 'Un solo evento con las tres fechas, con el link de Meet. El archivo .ics adjunto hace lo mismo con un clic.',
       cta: ['Leer la guía \u2192', 'https://eonoe.github.io/guides/intro-coding-agents/es.html'],
       bye: 'Nos vemos el martes.',
-      foot: ['cuatro sesiones en vivo', 'https://eonoe.github.io/es.html']
+      foot: ['tres sesiones en vivo', 'https://eonoe.github.io/es.html']
     }
   }
 };
@@ -377,7 +372,7 @@ var WAITLIST = {
       '',
       "It isn't open yet. You're on the list, and you'll hear from me first when dates go out.",
       '',
-      'In the meantime, Coding Agents 101 is the free on-ramp and it runs live Dec 8 – 17, Tuesdays and Thursdays:',
+      'In the meantime, Coding Agents 101 is the free on-ramp and it runs live Dec 15 – 22:',
       'https://eonoe.github.io/',
       '',
       'It covers the same foundations, and it stands on its own whether you go deeper or not.'
@@ -391,7 +386,7 @@ var WAITLIST = {
       '',
       'Todavía no está abierto. Estás en la lista y serás de los primeros en saber las fechas.',
       '',
-      'Mientras tanto, Coding Agents 101 es la puerta de entrada gratuita, en directo del 8 al 17 de diciembre, martes y jueves:',
+      'Mientras tanto, Coding Agents 101 es la puerta de entrada gratuita, en directo del 15 al 22 de diciembre:',
       'https://eonoe.github.io/es.html',
       '',
       'Cubre las mismas bases y merece la pena por sí solo, sigas o no después.'
